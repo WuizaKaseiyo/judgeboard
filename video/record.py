@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path('/private/tmp/claude-501/s/753703123360/scratchpad/video')
 LINES = {l['id']: l for l in json.load(open(ROOT / 'lines.json'))}
-PAD = 0.9                                    # breath after each narrated line
+PAD = 0.55                                    # breath after each narrated line
 beat_log = []
 
 OVERLAY = """
@@ -77,15 +77,15 @@ with sync_playwright() as p:
 
     # ---- 1. title card ----
     pg.goto('http://localhost:8765/#position/pz_A3CDH'); pg.reload()
-    pg.wait_for_selector('h1:visible', timeout=60000); pg.wait_for_timeout(2000)
+    pg.wait_for_selector('h1:visible', timeout=60000); pg.wait_for_timeout(1300)
     setup(pg)
     title(pg, 'JudgeBoard', 'Auditing LLM judges where every answer can be computed')
     beat(pg, '01', ' ')
-    untitle(pg); pg.wait_for_timeout(600)
+    untitle(pg); pg.wait_for_timeout(450)
 
     # ---- 2. the position ----
     beat(pg, '02')
-    pg.mouse.move(640, 420); pg.wait_for_timeout(400)
+    pg.mouse.move(640, 420); pg.wait_for_timeout(250)
 
     # ---- 3. who got it right ----
     pg.evaluate("""() => {const rows=[...document.querySelectorAll('tr,div')].filter(e=>/loses nothing/.test(e.innerText||'')&&e.innerText.length<80);
@@ -94,16 +94,16 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelectorAll('.vo-ring').forEach(e=>e.classList.remove('vo-ring'))")
 
     # ---- 4. the legality mark (another position) ----
-    pg.goto('http://localhost:8765/#position/pz_Nb2Ao'); pg.wait_for_timeout(2200); setup(pg)
+    pg.goto('http://localhost:8765/#position/pz_Nb2Ao'); pg.wait_for_timeout(1500); setup(pg)
     pg.evaluate("""() => {const m=document.querySelector('.unplayable');
         if(m){m.classList.add('vo-ring'); m.scrollIntoView({block:'center'});}}""")
     beat(pg, '04')
     pg.evaluate("document.querySelectorAll('.vo-ring').forEach(e=>e.classList.remove('vo-ring'))")
 
     # ---- 5. colours swapped ----
-    pg.goto('http://localhost:8765/#position/pz_A3CDH'); pg.wait_for_timeout(2000); setup(pg)
-    cap(pg, LINES['05']['cap']); pg.wait_for_timeout(700)
-    choose(pg, 'mirror'); pg.wait_for_timeout(1400)
+    pg.goto('http://localhost:8765/#position/pz_A3CDH'); pg.wait_for_timeout(1400); setup(pg)
+    cap(pg, LINES['05']['cap']); pg.wait_for_timeout(450)
+    choose(pg, 'mirror'); pg.wait_for_timeout(1050)
     pg.evaluate("""() => {const r=[...document.querySelectorAll('tr,div')]
         .filter(e=>/loses 51\\.4/.test(e.innerText||'') && e.innerText.length<80);
         if(r.length) r[r.length-1].classList.add('vo-ring');}""")
@@ -112,38 +112,38 @@ with sync_playwright() as p:
     pg.evaluate("document.querySelectorAll('.vo-ring').forEach(e=>e.classList.remove('vo-ring'))")
 
     # ---- 6. the map ----
-    pg.goto('http://localhost:8765/#map'); pg.wait_for_timeout(2600); setup(pg)
+    pg.goto('http://localhost:8765/#map'); pg.wait_for_timeout(2000); setup(pg)
     beat(pg, '06')
 
     # ---- 7. filtered to sacrifices ----
-    cap(pg, LINES['07']['cap']); pg.wait_for_timeout(500)
-    choose(pg, 'sacrifice'); pg.wait_for_timeout(1600)
+    cap(pg, LINES['07']['cap']); pg.wait_for_timeout(380)
+    choose(pg, 'sacrifice'); pg.wait_for_timeout(1150)
     beat(pg, '07')
 
     # ---- 8. reliability ----
-    pg.goto('http://localhost:8765/#reliability'); pg.wait_for_timeout(2600); setup(pg)
+    pg.goto('http://localhost:8765/#reliability'); pg.wait_for_timeout(2000); setup(pg)
     beat(pg, '08')
 
     # ---- 9. yardstick + confidence ----
     pg.evaluate("""() => {const r=[...document.querySelectorAll('tr')].find(e=>/Counting captures/.test(e.innerText||''));
         if(r) r.classList.add('vo-ring');}""")
-    pg.wait_for_timeout(2200)
+    pg.wait_for_timeout(1600)
     pg.evaluate("""() => {document.querySelectorAll('.vo-ring').forEach(e=>e.classList.remove('vo-ring'));
         const h=[...document.querySelectorAll('h2,h3')].find(e=>/Calibration/i.test(e.textContent));
         if(h) h.scrollIntoView({behavior:'smooth', block:'center'});}""")
     beat(pg, '09')
 
     # ---- 10. your own position ----
-    pg.goto('http://localhost:8765/#position/pz_A3CDH'); pg.wait_for_timeout(2000); setup(pg)
+    pg.goto('http://localhost:8765/#position/pz_A3CDH'); pg.wait_for_timeout(1400); setup(pg)
     pg.evaluate("""() => {const d=[...document.querySelectorAll('details')].find(e=>/Load your own/.test(e.textContent));
         if(d){d.open=true; d.scrollIntoView({block:'center'});}}""")
     beat(pg, '10')
 
     # ---- end card ----
-    cap(pg, ' '); pg.wait_for_timeout(500)
+    cap(pg, ' '); pg.wait_for_timeout(350)
     title(pg, 'JudgeBoard', 'Code, data and every raw judge reply are released with the paper')
-    pg.wait_for_timeout(3200)
-    beat_log.append({'id': 'end', 'dur': 3.2, 'at': round(time.monotonic() - T0[0], 2)})
+    pg.wait_for_timeout(2600)
+    beat_log.append({'id': 'end', 'dur': 2.6, 'at': round(time.monotonic() - T0[0], 2)})
 
     pg.close(); c.close(); b.close()
 

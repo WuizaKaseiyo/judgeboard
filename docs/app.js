@@ -18,7 +18,7 @@ function h(tag, attrs = {}, ...kids) {          // text always goes in as text n
 const STRATA = { mate: "Mate", sacrifice: "Sacrifice", tactic: "Tactic", quiet_move: "Quiet move", positional: "Positional", endgame: "Endgame" };
 const COND = { base: "Standard question", reverse: "Candidates in reverse order", uci: "Moves in UCI notation", mirror: "Colours swapped", pv: "With the engine's continuation" };
 const HIT = 5;                                  // a top choice losing less than this is "good"
-const OFFSET = [0, -9, 9, -18, 18];             // nudges for judges that scored a move alike
+const OFFSET = [0, -8, 8, -16, 16];             // nudges for judges that scored a move alike
 
 const tip = $("#tip");
 function hover(el, text) {
@@ -62,9 +62,9 @@ function boardEl(pos, move, flip) {
     const [x1, y1] = at(move.uci), [x2, y2] = at(move.uci.slice(2, 4));
     const a = Math.atan2(y2 - y1, x2 - x1), tx = x2 - .12 * Math.cos(a), ty = y2 - .12 * Math.sin(a), w = .2;
     const bx = tx - .38 * Math.cos(a), by = ty - .38 * Math.sin(a);
-    el.append(h("svg", { class: "arrow", viewBox: "0 0 8 8", "aria-hidden": "true" }, h("g", { opacity: .85 },
-      h("line", { x1, y1, x2: bx, y2: by, stroke: "#14222e", "stroke-width": .14 }),
-      h("polygon", { points: `${tx},${ty} ${bx - w * Math.sin(a)},${by + w * Math.cos(a)} ${bx + w * Math.sin(a)},${by - w * Math.cos(a)}`, fill: "#14222e" }))));
+    el.append(h("svg", { class: "arrow", viewBox: "0 0 8 8", "aria-hidden": "true" }, h("g", { opacity: .82 },
+      h("line", { x1, y1, x2: bx, y2: by, stroke: "#1c1b19", "stroke-width": .13 }),
+      h("polygon", { points: `${tx},${ty} ${bx - w * Math.sin(a)},${by + w * Math.cos(a)} ${bx + w * Math.sin(a)},${by - w * Math.cos(a)}`, fill: "#1c1b19" }))));
   }
   return el;
 }
@@ -86,15 +86,15 @@ function open(pos, cond = "base", sel = null) {
 
 // One row of the move table: the engine's mark and one dot per judge, on a 0-100 scale.
 function strip(c) {
-  const x = v => 3 + v * .94;      // room for a dot at either end
+  const x = v => 3 + v * .94;                   // room for a dot at either end
   const el = h("svg", { role: "img", "aria-label": `Judge scores for ${c.san}` });
-  el.append(h("line", { x1: "1%", x2: "99%", y1: 16, y2: 16, stroke: "#dde4ea" }));
-  el.append(hover(h("rect", { x: x(100 - c.loss) + "%", y: 3, width: 4, height: 26, fill: "#14222e", transform: "translate(-2 0)" }),
+  el.append(h("line", { x1: "1%", x2: "99%", y1: 15, y2: 15, stroke: "#dedbd3" }));
+  el.append(hover(h("rect", { x: x(100 - c.loss) + "%", y: 3, width: 3, height: 24, fill: "#1c1b19", transform: "translate(-1.5 0)" }),
     `Engine: loses ${c.loss.toFixed(1)} win% points`));
   const pts = Object.entries(S.results).map(([j, r]) => ({ j, v: r.scores[c.key] })).sort((a, b) => a.v - b.v);
   pts.forEach((p, i) => {
     const near = pts.filter((q, k) => k < i && Math.abs(q.v - p.v) < 4).length;
-    el.append(hover(h("circle", { cx: x(p.v) + "%", cy: 16 + (OFFSET[near] ?? 0), r: 6.5, fill: color[p.j], stroke: "#fff", "stroke-width": 2 }),
+    el.append(hover(h("circle", { cx: x(p.v) + "%", cy: 15 + (OFFSET[near] ?? 0), r: 5.5, fill: color[p.j], stroke: "#fff", "stroke-width": 1.5 }),
       `${labels[p.j]}: ${p.v}`));
   });
   return el;
@@ -122,10 +122,11 @@ function verdict(j, p) {
   const r = S.results[j];
   if (!r) return null;
   const top = cand(p, r.ranking[0]), ok = top.loss < HIT;
-  return h("div", { class: "verdict" }, h("i", { class: "dot", style: `background:${color[j]}` }),
-    h("div", {}, h("strong", {}, labels[j]), ` picks ${top.san}, ${Math.round(r.confidence)}% confident. `,
-      h("span", { class: ok ? "hit" : "miss" }, ok ? "The engine agrees it is good." : `The engine says it loses ${top.loss.toFixed(0)} points.`),
-      explanation(r)));
+  return h("div", { class: "verdict" },
+    h("span", { class: "who" }, h("i", { class: "dot", style: `background:${color[j]}` }), labels[j]),
+    ` picks ${top.san}, ${Math.round(r.confidence)}% confident. `,
+    h("span", { class: ok ? "hit" : "miss" }, ok ? "The engine agrees it is good." : `The engine says it loses ${top.loss.toFixed(0)} points.`),
+    explanation(r));
 }
 
 function render() {
@@ -133,10 +134,11 @@ function render() {
   const got = Object.values(S.results), wrong = got.filter(r => cand(p, r.ranking[0]).loss >= HIT).length;
   const go = d => open(list[(idx + d + list.length) % list.length], "base");
 
-  const left = h("div", {}, boardEl(p, sel, S.flip),
+  $("#board-col").replaceChildren(
+    boardEl(p, sel, S.flip),
     h("div", { class: "controls" },
-      h("strong", {}, `${p.turn === "white" ? "White" : "Black"} to move`),
-      h("button", { onclick: () => { S.flip = !S.flip; render(); } }, "Flip board"),
+      h("b", {}, `${p.turn === "white" ? "White" : "Black"} to move`),
+      h("button", { onclick: () => { S.flip = !S.flip; render(); } }, "Flip"),
       h("button", { onclick: () => go(-1) }, "Previous"),
       h("button", { onclick: () => go(1) }, "Next")),
     h("label", { class: "field" }, "Position",
@@ -148,13 +150,12 @@ function render() {
       h("select", { onchange: e => open(p, e.target.value, S.sel) },
         Object.entries(COND).map(([k, v]) =>
           h("option", { value: k, selected: k === S.cond, disabled: !runsFor(p.id, k).length }, v)))),
-    p.url && h("p", { class: "demo-sub" }, h("a", { href: p.url, target: "_blank", rel: "noopener" }, "This position on Lichess"), " ↗"));
+    p.url && h("span", { class: "src" }, h("a", { href: p.url, target: "_blank", rel: "noopener" }, "This position on Lichess"), " ↗"));
 
   const title = wrong ? `${wrong} of ${got.length} judges put an inferior move first` : `All ${got.length} judges put a good move first`;
   const order = [...p.candidates].sort((a, b) => a.rank - b.rank);
-  const right = h("div", {},
-    h("p", { class: "demo-head" }, title),
-    h("p", { class: "demo-sub" }, `${STRATA[p.stratum] ?? p.stratum} position. Each dot is one judge's score for the move; the black mark is the engine, at 100 minus the win percentage points the move loses. The two scales are not the same, so compare the order of the moves, not the distance to the mark.`),
+  $("#sheet").replaceChildren(
+    h("p", { class: "head-line" }, title),
     h("div", { class: "legend" }, h("span", { class: "key" }, h("i", { class: "tick" }), "Engine"),
       Object.keys(D.judges).filter(j => S.results[j]).map(j => h("span", { class: "key" }, h("i", { class: "dot", style: `background:${color[j]}` }), labels[j]))),
     h("table", { class: "moves" },
@@ -165,46 +166,55 @@ function render() {
         h("td", {}, c.rank === 1 ? "Best" : c.band[0].toUpperCase() + c.band.slice(1),
           h("span", { class: "band" }, c.loss < .05 ? "loses nothing" : `loses ${c.loss.toFixed(1)}`)),
         h("td", {}, strip(c)))))),
-    h("div", { class: "line" }, h("strong", {}, `Engine line after ${sel.san}: `), sel.pv_san,
+    h("p", { class: "line" }, h("b", {}, `Engine line after ${sel.san}: `), sel.pv_san,
       h("span", { class: "sub" }, sel.mate
         ? `Forced mate ${sel.mate > 0 ? "for" : "against"} the side to move in ${Math.abs(sel.mate)}`
         : `Evaluation ${(sel.cp / 100).toFixed(2)} for the side to move, win chance ${sel.win.toFixed(0)}%`)),
-    h("h3", { class: "said" }, "What the judges said"),
-    Object.keys(D.judges).map(j => verdict(j, p)));
-
-  $("#board-app").replaceChildren(h("div", { class: "split" }, left, right));
+    h("div", { class: "label blk said" }, h("b", {}, "What the judges said"),
+      h("span", {}, "A dotted underline marks a move that cannot be played.")),
+    // replaceChildren does not flatten arrays the way h() does, so spread them
+    ...Object.keys(D.judges).map(j => verdict(j, p)).filter(Boolean));
 }
 
 /* ------------------------------------------------------------ results table */
 
 const pct = m => `${Math.round(m.mean * 100)}`;
-const ci = m => `[${Math.round(m.lo * 100)}, ${Math.round(m.hi * 100)}]`;
 const tau = m => m.mean.toFixed(2);
 const YARDSTICKS = ["Counting captures one move ahead", "Stockfish, shortest possible search", "Stockfish, 1,000 nodes per move", "Random guessing"];
 
 function resultsTable(rep) {
-  const cell = (m, fmt = pct) => h("td", {}, fmt(m), m.lo != null && h("span", { class: "ci" }, fmt === tau ? `[${m.lo.toFixed(2)}, ${m.hi.toFixed(2)}]` : ci(m)));
+  const cell = (m, fmt = pct) => h("td", {}, fmt(m), m.lo != null && h("span", { class: "ci" },
+    fmt === tau ? `[${m.lo.toFixed(2)}, ${m.hi.toFixed(2)}]` : `[${Math.round(m.lo * 100)}, ${Math.round(m.hi * 100)}]`));
   const rows = Object.entries(rep.reports).map(([j, r]) => h("tr", {},
-    h("td", {}, h("span", { class: "name" }, h("i", { class: "dot", style: `background:${rep.colors[j] ?? "#566674"}` }), rep.judges[j])),
-    cell(r.hit), cell(r.pair), cell(r.tau, tau), cell(r.confidence),
+    h("td", {}, rep.judges[j]), cell(r.hit), cell(r.pair), cell(r.tau, tau), cell(r.confidence),
     h("td", {}, r.brier.mean.toFixed(2)),
     h("td", {}, (100 * rep.no_answer[j] / rep.asked[j]).toFixed(1))));
   const yard = rep.baselines.filter(b => YARDSTICKS.includes(b.label))
     .sort((a, b) => YARDSTICKS.indexOf(a.label) - YARDSTICKS.indexOf(b.label))
-    .map((b, i) => h("tr", { class: "yard" + (i ? "" : " rule") },
+    .map((b, i) => h("tr", { class: i ? "" : "group" },
       h("td", {}, b.label), cell(b.hit), cell(b.pair), cell(b.tau, tau),
       h("td", {}, "—"), h("td", {}, "—"), h("td", {}, "—")));
-  return h("table", { class: "data" },
-    h("caption", { class: "sr-only" }, "Judge reliability over 300 positions"),
+  return h("table", {},
     h("thead", {}, h("tr", {},
-      h("th", {}, "Judge"), h("th", {}, "Good top choice %"), h("th", {}, "Pairwise %"),
-      h("th", {}, "τ", h("sub", {}, "b")), h("th", {}, "Confidence %"), h("th", {}, "Brier"), h("th", {}, "No answer %"))),
+      h("th", {}, "Judge"), h("th", {}, "Good top choice"), h("th", {}, "Pairwise"),
+      h("th", {}, "τ", h("sub", {}, "b")), h("th", {}, "Confidence"), h("th", {}, "Brier"), h("th", {}, "No answer"))),
     h("tbody", {}, rows, yard));
 }
 
 /* ------------------------------------------------------------------- boot */
 
-const fail = (el, msg) => el.replaceChildren(h("p", { class: "sub" }, msg));
+// The contents list marks the section the reader has reached.
+const navLinks = [...document.querySelectorAll("nav a")];
+const navMarks = navLinks.map(a => $(a.getAttribute("href")));
+function spy() {
+  let k = 0;
+  navMarks.forEach((m, i) => { if (m && m.getBoundingClientRect().top < 140) k = i; });
+  navLinks.forEach((a, i) => a.classList.toggle("on", i === k));
+}
+addEventListener("scroll", spy, { passive: true });
+spy();
+
+const fail = (el, msg) => el && el.replaceChildren(h("p", {}, msg));
 
 (async () => {
   try {
@@ -215,7 +225,7 @@ const fail = (el, msg) => el.replaceChildren(h("p", { class: "sub" }, msg));
     labels = D.judges; color = D.colors;
     open(D.positions[0]);
   } catch {
-    fail($("#board-app"), "The stored judgements could not be loaded. If you opened this page as a file, serve the folder over HTTP instead: python3 -m http.server.");
+    fail($("#sheet"), "The stored judgements could not be loaded. If you opened this page as a file, serve the folder over HTTP instead: python3 -m http.server.");
   }
   try {
     const r = await fetch("data/report.json");
@@ -224,4 +234,5 @@ const fail = (el, msg) => el.replaceChildren(h("p", { class: "sub" }, msg));
   } catch {
     fail($("#results-table"), "The reliability table could not be loaded.");
   }
+  spy();
 })();

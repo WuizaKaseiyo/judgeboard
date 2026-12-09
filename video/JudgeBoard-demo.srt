@@ -1,0 +1,39 @@
+1
+00:00:03,890 --> 00:00:11,140
+LLM judges are usually checked against human labels. JudgeBoard checks them where the answer can be computed: chess.
+
+2
+00:00:11,900 --> 00:00:20,100
+Five judges score, rank and explain the same five candidate moves. The dots are their scores; the black mark is the engine's verdict.
+
+3
+00:00:20,680 --> 00:00:30,380
+Here only one of the five puts the best move first. Another picks a move that loses seventy nine win percentage points, and states ninety two percent confidence.
+
+4
+00:00:32,220 --> 00:00:38,530
+Explanations are checked against the rules. A dotted underline marks a move the judge names that cannot be played.
+
+5
+00:00:41,780 --> 00:00:51,230
+Now swap the colours. The position is equivalent, so the answer should not move. Four of the five judges change their pick, and none of them loses confidence.
+
+6
+00:00:53,560 --> 00:01:01,510
+The disagreement map shows every judge on every move. Top right: blunders that were praised. Bottom left: good moves that were missed.
+
+7
+00:01:03,360 --> 00:01:09,230
+Filter to sacrifices, and the errors concentrate where the right move looks bad on the surface.
+
+8
+00:01:11,550 --> 00:01:20,620
+The reliability view puts each judge next to yardsticks: the same engine given far less time, a rule that only counts captures, and random guessing.
+
+9
+00:01:22,540 --> 00:01:32,970
+The weakest judge is level with counting captures one move ahead. And confidence is not reliability: one judge states ninety eight percent and is right eighty six percent of the time.
+
+10
+00:01:34,700 --> 00:01:41,820
+You can load your own position from a FEN or PGN. And every number on screen traces back to the raw reply behind it.

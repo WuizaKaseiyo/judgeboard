@@ -7,7 +7,8 @@ interaction, the headline numbers, and how to run it. No back end, no build step
 docs/
   index.html          the page; all prose lives here
   style.css
-  app.js              replays data/demo.json, renders data/report.json as the results table
+  app.js              replays data/demo.json, renders data/report.json as the results table,
+                      and marks the section the reader has reached in the contents list
   data/demo.json      24 positions with every judge and every condition  (373 KB)
   data/report.json    the reliability report over all 300 positions      ( 30 KB)
   assets/pieces/*.svg drawn by python-chess, so the page needs no font
@@ -52,7 +53,8 @@ is there so that Jekyll does not touch the folder.
 ## Before publishing
 
 - [ ] The author block and affiliation in the hero, and the same block in the root `README.md`.
-- [ ] The three remaining link pills: paper, data, live demo.
+- [ ] The three links still written as plain text in the hero: paper, data, live demo. Make each an
+      `<a>` once it has a URL.
 - [ ] A citation block in the footer, once the paper is out.
 - [ ] A social preview image, if you want one (`og:image`).
 

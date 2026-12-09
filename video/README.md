@@ -1,7 +1,7 @@
 # Demo video
 
 The finished video is published with the project page, as `docs/assets/video.mp4`
-(1:56, 1280x720, narrated) with `video.vtt` beside it. Rebuilt with:
+(1:47, 1280x720, narrated) with `video.vtt` beside it. Rebuilt with:
 
     python3 app/server.py --positions data/positions_v1_300.jsonl --runs data/runs/v1_*.jsonl \
         --engine-check data/engine_check_v1.jsonl data/engine_check_v1_low.jsonl --port 8765
