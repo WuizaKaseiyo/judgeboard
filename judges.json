@@ -1,0 +1,65 @@
+{
+  "opus-5.5-high": {
+    "label": "Claude Opus 5.5 (high)",
+    "provider": "claude_code",
+    "model": "claude-opus-5-5",
+    "effort": "high",
+    "color": "#2a78d6"
+  },
+  "sonnet-5.5-high": {
+    "label": "Claude Sonnet 5.5 (high)",
+    "provider": "claude_code",
+    "model": "claude-sonnet-5-5",
+    "effort": "high",
+    "color": "#eb6834"
+  },
+  "haiku-5.5-high": {
+    "label": "Claude Haiku 5.5 (high)",
+    "provider": "claude_code",
+    "model": "claude-haiku-5-5",
+    "effort": "high",
+    "color": "#1baf7a"
+  },
+  "deepseek-v4.1-flash": {
+    "label": "DeepSeek V4.1 Flash (high)",
+    "provider": "openai",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY",
+    "model": "deepseek/deepseek-v4.1-flash",
+    "effort": "high",
+    "params": {
+      "reasoning": {
+        "effort": "high"
+      },
+      "provider": {
+        "only": [
+          "deepinfra/fp8"
+        ],
+        "allow_fallbacks": false
+      },
+      "max_tokens": 131072
+    },
+    "color": "#4a3aa7"
+  },
+  "gemini-3.6-flash": {
+    "label": "Gemini 3.6 Flash (high)",
+    "provider": "openai",
+    "base_url": "https://openrouter.ai/api/v1",
+    "api_key_env": "OPENROUTER_API_KEY_GEMINI",
+    "model": "google/gemini-3.6-flash",
+    "effort": "high",
+    "params": {
+      "reasoning": {
+        "effort": "high"
+      },
+      "provider": {
+        "only": [
+          "google-ai-studio"
+        ],
+        "allow_fallbacks": false
+      },
+      "max_tokens": 65536
+    },
+    "color": "#c2347f"
+  }
+}

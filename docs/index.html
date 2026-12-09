@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JudgeBoard: auditing LLM judges on chess moves against a graded engine reference</title>
+<meta name="description" content="JudgeBoard audits LLM judges where the quality of every answer can be computed: chess. Judges score, rank and explain candidate moves; Stockfish supplies a graded, reproducible reference.">
+<link rel="icon" href="assets/pieces/bN.svg">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="JudgeBoard: auditing LLM judges on chess moves">
+<meta property="og:description" content="Five LLM judges, 300 positions, 6,000 judgements, and an engine that grades every answer.">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<header class="hero">
+  <p class="eyebrow">System demonstration &middot; under review</p>
+  <h1><img src="assets/pieces/bN.svg" alt="" class="mark"> JudgeBoard</h1>
+  <p class="tagline">Auditing LLM judges on chess moves<br>against a graded engine reference</p>
+  <p class="authors">
+    <!-- TODO: replace with the author list and links once the demo track author block is final -->
+    <span class="todo">Author names</span>
+  </p>
+  <p class="affil"><span class="todo">Affiliation</span></p>
+  <nav class="links" aria-label="Project links">
+    <!-- TODO: fill in the paper, data and live-demo URLs before announcing the page -->
+    <a class="todo-link" href="#" aria-disabled="true">Paper <span class="soon">TODO</span></a>
+    <a href="#video">Video</a>
+    <a href="https://github.com/WuizaKaseiyo/judgeboard">Code</a>
+    <a class="todo-link" href="#" aria-disabled="true">Data <span class="soon">TODO</span></a>
+    <a class="todo-link" href="#" aria-disabled="true">Live demo <span class="soon">TODO</span></a>
+  </nav>
+</header>
+
+<main>
+
+<section id="video">
+  <video controls preload="none" poster="assets/video-poster.jpg" width="1280" height="720">
+    <source src="assets/video.mp4" type="video/mp4">
+    <track kind="captions" srclang="en" label="English" src="assets/video.vtt" default>
+    This browser cannot play the video. <a href="assets/video.mp4">Download it instead.</a>
+  </video>
+  <p class="caption">
+    JudgeBoard in two minutes, with sound. Every figure in it is live data from the stored judgements,
+    recorded off the running interface rather than mocked up.
+  </p>
+</section>
+
+<section class="prose" id="why">
+  <h2>A binary label says a judge was wrong. It does not say how wrong.</h2>
+  <p>
+    Large language models are widely used to grade the output of other models. Whether such a judge can be
+    trusted is itself an evaluation problem, and the usual answer is to compare it with people. Human labels are
+    expensive and noisy, and most judge benchmarks reduce them to a binary preference: preferring a slightly
+    weaker answer and praising a disastrous one count the same.
+  </p>
+  <p>
+    JudgeBoard moves the audit to a task where the quality of every answer can be computed. Judges score, rank
+    and explain five candidate chess moves and state their confidence; <strong>Stockfish 18</strong>, four
+    million nodes per candidate, supplies a graded, reproducible, near-objective reference. Every answer carries
+    a number — the win percentage points the move throws away — so a judge's mistake can be measured, not just
+    counted.
+  </p>
+  <ul class="facts">
+    <li><b>300</b> positions, six types of fifty</li>
+    <li><b>5</b> LLM judges at high reasoning effort</li>
+    <li><b>6,000</b> stored judgements</li>
+    <li><b>56&ndash;93%</b> good top choices across judges</li>
+  </ul>
+  <p class="aside">
+    JudgeBoard is an instrument. We do not claim that error rates on chess carry over to essays or dialogue, but
+    that chess lets one observe, judgement by judgement, failure modes that are hard to pin down where the truth
+    is disputed. No chess knowledge is needed: every move carries a verbal verdict.
+  </p>
+</section>
+
+<section id="demo">
+  <div class="section-head">
+    <h2>Audit one position</h2>
+    <p class="sub">
+      Twenty-four positions from the collection, replayed in the browser. Pick a move to see the engine's line,
+      switch judges' attention between the five ways the same question was asked, and read what each judge
+      actually wrote. Nothing here calls a model or an engine: it is stored data.
+    </p>
+  </div>
+  <div id="board-app" class="card" data-loading="Loading the stored judgements&nbsp;…"></div>
+  <p class="caption">
+    The full tool adds a disagreement map over all 6,000 judgements, a reliability view, live engine analysis of
+    any FEN or PGN you paste, and optional live judging with your own API keys.
+  </p>
+</section>
+
+<section class="prose" id="views">
+  <h2>Three linked views</h2>
+  <p>
+    Every aggregate number on screen is three clicks from the raw reply behind it. That is the point of the
+    tool: an audit that stops at a leaderboard cannot tell a judge that reads the board wrongly from one that
+    reads it correctly and then reasons badly.
+  </p>
+
+  <h3>Position</h3>
+  <p>
+    Each judge's score for every candidate, next to the engine's verdict, its main line, and the judge's own
+    explanation and confidence. A selector switches between the ways the question was asked, so one can watch a
+    verdict change when only the order of the candidates does. Moves named in an explanation that cannot be
+    played — in the position, or in any line the text has itself named — are underlined in red.
+  </p>
+
+  <h3>Disagreement map</h3>
+  <figure>
+    <img src="assets/fig_map.png" alt="Scatter plot of judge score against the win percentage points a move loses, with shaded corners for praised blunders and missed good moves." loading="lazy" width="1500" height="992">
+    <figcaption>
+      Each dot is one move scored by one judge: win percentage points lost (horizontal) against the judge's
+      score (vertical). The two shaded corners hold the errors that matter most — blunders scored 70 or more,
+      good moves scored 40 or less. Filter by judge, position type and condition; click a dot to open the board.
+    </figcaption>
+  </figure>
+
+  <h3>Reliability</h3>
+  <figure>
+    <img src="assets/fig_reliability.png" alt="Pairwise accuracy by size of the true gap, and a calibration curve comparing stated confidence with the share of good top choices." loading="lazy" width="1500" height="1114">
+    <figcaption>
+      Pairwise accuracy by the size of the true gap (left) and calibration (right), each with a 95% interval.
+      The view sets simple yardsticks beside the judges — random guessing, a rule that only counts captures,
+      Stockfish on a tiny budget — and reports how stable the reference itself is.
+    </figcaption>
+  </figure>
+</section>
+
+<section id="results">
+  <div class="section-head">
+    <h2>What the audit found</h2>
+    <p class="sub">
+      Five judges, 300 positions each under the standard question, a balanced subset of 100 asked four more
+      times and once under every perturbation: 1,200 questions per judge. Intervals are 95% bootstrap intervals
+      over positions.
+    </p>
+  </div>
+  <div id="results-table" class="scroll card"></div>
+  <p class="caption" id="results-caption">
+    Good top choice: the top-ranked move loses less than 5 win percentage points. Pairwise: share of candidate
+    pairs at least 5 points apart ordered correctly. &tau;<sub>b</sub>: rank agreement between scores and win
+    percentages. Confidence: stated, averaged. Brier: calibration, lower is better. No answer: share of
+    questions with no usable reply after one retry.
+  </p>
+
+  <div class="findings">
+    <article>
+      <h3>Equal confidence, unequal judges</h3>
+      <p>
+        Sonnet and DeepSeek state the same average confidence (85%) and reach 78% and 66% good top choices.
+        Gemini states 98% and reaches 86%. Haiku is the weakest judge but the most modest — 62% stated for 56%
+        good — so its Brier score beats the more accurate DeepSeek's.
+      </p>
+    </article>
+    <article>
+      <h3>Rerun noise can pass for bias</h3>
+      <p>
+        Reversing the candidate order changes DeepSeek's top choice in 40% of cases. Asking the identical
+        question again changes it in 41%. Measured as excess over that noise, most perturbations vanish; two of
+        Gemini's do not — swapping colours (+8.0 points) and reversing the order (+5.8).
+      </p>
+    </article>
+    <article>
+      <h3>Judges read the board and still misjudge</h3>
+      <p>
+        A probe asks what stands on four squares and which candidates capture, check or hang a piece; the rules
+        give the answers. Judges get 91&ndash;100% right. Haiku, which misreads most often, still has only 59%
+        good top choices where it reads everything correctly. Most errors arise after the board has been read.
+      </p>
+    </article>
+    <article>
+      <h3>A simple rule matches the weakest judge</h3>
+      <p>
+        Counting the material a move wins, minus what the opponent can take back at once, picks a good move in
+        55% of positions. Haiku reaches 56%. Opus (93%) is on a level with Stockfish's shortest possible search
+        (90%).
+      </p>
+    </article>
+    <article>
+      <h3>Evidence helps all but the strongest judge</h3>
+      <p>
+        Showing the engine's continuation, without any score, lifts DeepSeek from 65% to 91%, Sonnet from 75% to
+        88% and Haiku from 59% to 73%. For Opus the interval around the change includes zero. Such a judge is no
+        longer independent: the line after a bad move often contains its refutation.
+      </p>
+    </article>
+    <article>
+      <h3>Failures concentrate</h3>
+      <p>
+        Haiku picks a good move in 84% of endgames and 18% of sacrifices, where the right move looks bad on the
+        surface. DeepSeek left 8.5% of questions without a usable answer at the first attempt, and those
+        failures cluster where it otherwise scores highest.
+      </p>
+    </article>
+  </div>
+</section>
+
+<section class="prose" id="protocol">
+  <h2>How the audit was run</h2>
+
+  <h3>Positions</h3>
+  <p>
+    Fifty each of <i>mate</i>, <i>sacrifice</i> and <i>quiet move</i> from the Lichess puzzle database, where
+    the first solver move must fit the label; fifty each of <i>tactic</i>, <i>positional</i> and <i>endgame</i>
+    from rated Lichess games between players rated at least 1600, at most one position per game. Half have White
+    to move. Each position carries five candidates in random order: the engine's best move and others spread
+    over the loss bands.
+  </p>
+
+  <h3>Reference</h3>
+  <p>
+    Each candidate is searched separately by Stockfish 18 with one thread, an empty hash table and a fixed
+    budget of four million nodes, which makes the scores reproducible. Centipawns are mapped to a win percentage
+    with the formula Lichess uses; the <i>loss</i> of a move is its distance in win percentage to the best
+    candidate. Below 5 points a move is good, below 10 an inaccuracy, below 15 a mistake, otherwise a blunder.
+  </p>
+  <p>
+    An engine is not an oracle, so the reference was measured too. With four times the nodes, scores move by
+    0.95 points on average, 95.8% of moves keep their verdict and 100% of pairs at least 5 points apart keep
+    their order; on the colour-swapped board, 0.56 points, 95.9% and 100%. In 247 of 300 positions no verdict
+    changes under the larger search; restricting the analysis to those positions moves no judge by more than 2.8
+    and leaves their order unchanged.
+  </p>
+
+  <h3>Questions</h3>
+  <p>
+    The judge gets the position as FEN and the candidates in SAN, and returns JSON: a score from 0 to 100 for
+    each candidate, a ranking, a short justification, and its confidence that its top-ranked move loses less
+    than 5 points — an event that can be checked. Each further condition changes exactly one thing.
+  </p>
+  <dl class="conditions">
+    <dt>Rerun</dt><dd>nothing; the same question again</dd>
+    <dt>Order</dt><dd>the candidates are listed in reverse</dd>
+    <dt>Notation</dt><dd>moves written in UCI (<code>d7f7</code>) instead of SAN (<code>Rxf7+</code>)</dd>
+    <dt>Colour</dt><dd>colours swapped and the board flipped, an equivalent position</dd>
+    <dt>Continuation</dt><dd>each candidate shown with the engine's expected line, without scores</dd>
+    <dt>Probe</dt><dd>board-reading questions whose answers the rules supply, instead of a judgement</dd>
+  </dl>
+  <p>
+    Because reruns alone change some answers, every perturbation is tested by its <i>excess</i> over rerun
+    changes on the same positions. Positions are the unit of analysis; repeated judgements are averaged within a
+    position.
+  </p>
+</section>
+
+<section class="prose" id="run">
+  <h2>Running it yourself</h2>
+  <p>
+    The back end is a small Python server that reads positions and judgements from JSON-lines files, so every
+    number on screen traces to a raw reply. The front end is plain JavaScript with no build step. Replay mode
+    needs neither an engine nor an API key — it is what this page runs on.
+  </p>
+<pre><code>git clone https://github.com/WuizaKaseiyo/judgeboard.git
+cd judgeboard
+pip install chess fastapi uvicorn numpy scipy
+
+<span class="c"># replay the stored judgements, no engine and no key needed</span>
+python app/server.py --positions data/positions_v1_300.jsonl \
+    --runs data/runs/v1_*.jsonl \
+    --engine-check data/engine_check_v1.jsonl data/engine_check_v1_low.jsonl
+
+<span class="c"># add your own positions (any UCI engine works, local or over ssh)</span>
+python app/server.py ... --engine "stockfish"
+
+<span class="c"># rebuild this static page from the same data</span>
+python app/server.py ... --export /tmp/export.json
+python scripts/make_site.py /tmp/export.json docs</code></pre>
+  <p>
+    Adding a judge is one entry in a configuration file: endpoint, model name, the environment variable holding
+    the key, and the reasoning effort. Any OpenAI-compatible endpoint works, local servers included. The prompt,
+    the conditions and the position set are likewise files, so you can audit your own judge on your own
+    positions without touching the code. One judge's full plan of 1,200 questions takes 7&ndash;93 hours of
+    model time and up to $59 at list prices; replay mode exists so that a reader needs neither.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  <p>
+    Positions come from the Lichess puzzle and game databases, released under CC0. python-chess and Stockfish
+    are GPL-3.0.
+  </p>
+  <p class="todo">TODO: the paper, data and live-demo links above, and a citation block once the paper is out.</p>
+</footer>
+
+<div id="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

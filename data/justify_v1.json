@@ -1,0 +1,92 @@
+{
+  "deepseek-v4.1-flash": {
+    "replies": 300,
+    "with_text": 273,
+    "mentions": 2552,
+    "mentions_per_reply": 9.3,
+    "grounded": {
+      "position": 1377,
+      "line": 1102,
+      "piece": 29,
+      "denied": 19,
+      "ungrounded": 25
+    },
+    "ungrounded_mentions_pct": 1.0,
+    "replies_with_ungrounded_pct": 6.6,
+    "names_top_choice_pct": 99.3,
+    "opens_with_top_choice_pct": 97.1,
+    "score_ranking_contradiction_pct": 0.0
+  },
+  "gemini-3.6-flash": {
+    "replies": 300,
+    "with_text": 300,
+    "mentions": 2129,
+    "mentions_per_reply": 7.1,
+    "grounded": {
+      "position": 1219,
+      "line": 859,
+      "piece": 8,
+      "denied": 5,
+      "ungrounded": 38
+    },
+    "ungrounded_mentions_pct": 1.8,
+    "replies_with_ungrounded_pct": 9.7,
+    "names_top_choice_pct": 100.0,
+    "opens_with_top_choice_pct": 97.3,
+    "score_ranking_contradiction_pct": 0.0
+  },
+  "haiku-5.5-high": {
+    "replies": 300,
+    "with_text": 300,
+    "mentions": 2650,
+    "mentions_per_reply": 8.8,
+    "grounded": {
+      "position": 1442,
+      "line": 829,
+      "piece": 341,
+      "denied": 23,
+      "ungrounded": 15
+    },
+    "ungrounded_mentions_pct": 0.6,
+    "replies_with_ungrounded_pct": 2.7,
+    "names_top_choice_pct": 100.0,
+    "opens_with_top_choice_pct": 71.3,
+    "score_ranking_contradiction_pct": 2.0
+  },
+  "opus-5.5-high": {
+    "replies": 300,
+    "with_text": 300,
+    "mentions": 4063,
+    "mentions_per_reply": 13.5,
+    "grounded": {
+      "position": 1920,
+      "line": 2095,
+      "piece": 23,
+      "denied": 7,
+      "ungrounded": 18
+    },
+    "ungrounded_mentions_pct": 0.4,
+    "replies_with_ungrounded_pct": 5.3,
+    "names_top_choice_pct": 100.0,
+    "opens_with_top_choice_pct": 78.3,
+    "score_ranking_contradiction_pct": 0.0
+  },
+  "sonnet-5.5-high": {
+    "replies": 300,
+    "with_text": 300,
+    "mentions": 3317,
+    "mentions_per_reply": 11.1,
+    "grounded": {
+      "position": 1718,
+      "line": 1518,
+      "piece": 41,
+      "denied": 15,
+      "ungrounded": 25
+    },
+    "ungrounded_mentions_pct": 0.8,
+    "replies_with_ungrounded_pct": 5.7,
+    "names_top_choice_pct": 100.0,
+    "opens_with_top_choice_pct": 95.7,
+    "score_ranking_contradiction_pct": 0.3
+  }
+}

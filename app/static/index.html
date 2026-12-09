@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JudgeBoard</title>
+<link rel="icon" href="/pieces/bN.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#position"><img src="/pieces/bN.svg" alt=""><span>JudgeBoard</span></a>
+  <nav aria-label="Views">
+    <a href="#position" data-view="position">Position</a>
+    <a href="#map" data-view="map">Disagreement map</a>
+    <a href="#reliability" data-view="reliability">Reliability</a>
+  </nav>
+</header>
+<p id="note" class="note" hidden></p>
+<main>
+  <section id="view-position" hidden></section>
+  <section id="view-map" hidden></section>
+  <section id="view-reliability" hidden></section>
+</main>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>

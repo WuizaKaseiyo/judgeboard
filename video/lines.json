@@ -1,0 +1,62 @@
+[
+ {
+  "id": "01",
+  "cap": "Auditing LLM judges where every answer can be computed",
+  "say": "LLM judges are usually checked against human labels. JudgeBoard checks them where the answer can be computed: chess.",
+  "dur": 7.0
+ },
+ {
+  "id": "02",
+  "cap": "Five judges score the same five moves",
+  "say": "Five judges score, rank and explain the same five candidate moves. The dots are their scores; the black mark is the engine's verdict.",
+  "dur": 7.95
+ },
+ {
+  "id": "03",
+  "cap": "Only one of the five puts the best move first",
+  "say": "Here only one of the five puts the best move first. Another picks a move that loses seventy nine win percentage points, and states ninety two percent confidence.",
+  "dur": 9.45
+ },
+ {
+  "id": "04",
+  "cap": "A dotted underline marks a move that cannot be played",
+  "say": "Explanations are checked against the rules. A dotted underline marks a move the judge names that cannot be played.",
+  "dur": 6.06
+ },
+ {
+  "id": "05",
+  "cap": "Swap the colours: an equivalent position",
+  "say": "Now swap the colours. The position is equivalent, so the answer should not move. Four of the five judges change their pick, and none of them loses confidence.",
+  "dur": 9.2
+ },
+ {
+  "id": "06",
+  "cap": "Every judge, every move, against the engine",
+  "say": "The disagreement map shows every judge on every move. Top right: blunders that were praised. Bottom left: good moves that were missed.",
+  "dur": 7.7
+ },
+ {
+  "id": "07",
+  "cap": "Errors concentrate on sacrifices",
+  "say": "Filter to sacrifices, and the errors concentrate where the right move looks bad on the surface.",
+  "dur": 5.62
+ },
+ {
+  "id": "08",
+  "cap": "Measures with intervals, next to yardsticks",
+  "say": "The reliability view puts each judge next to yardsticks: the same engine given far less time, a rule that only counts captures, and random guessing.",
+  "dur": 8.82
+ },
+ {
+  "id": "09",
+  "cap": "The weakest judge is level with counting captures",
+  "say": "The weakest judge is level with counting captures one move ahead. And confidence is not reliability: one judge states ninety eight percent and is right eighty six percent of the time.",
+  "dur": 10.18
+ },
+ {
+  "id": "10",
+  "cap": "Load your own position; every number traces to a raw reply",
+  "say": "You can load your own position from a FEN or PGN. And every number on screen traces back to the raw reply behind it.",
+  "dur": 6.87
+ }
+]

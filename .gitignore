@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+logs/
+video/raw/
+video/audio/
+
+# The paper is under review; it is not part of the repository yet.
+paper/
+.claude/

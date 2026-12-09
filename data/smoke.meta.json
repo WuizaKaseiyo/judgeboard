@@ -1,0 +1,31 @@
+{
+ "engine": "Stockfish 18",
+ "threads": 1,
+ "hash_mb": 128,
+ "per_stratum": 4,
+ "oversample": 2.0,
+ "game_oversample": 6.0,
+ "scan_nodes": 100000,
+ "check_nodes": 1000000,
+ "ref_nodes": 4000000,
+ "workers": 16,
+ "seed": 2027,
+ "kept": {
+  "endgame/b": 2,
+  "endgame/w": 2,
+  "mate/b": 2,
+  "mate/w": 2,
+  "positional/b": 2,
+  "positional/w": 2,
+  "quiet_move/b": 2,
+  "quiet_move/w": 2,
+  "sacrifice/b": 2,
+  "sacrifice/w": 2,
+  "tactic/b": 2,
+  "tactic/w": 2
+ },
+ "rejected": {
+  "endgame/decided_position": 6,
+  "positional/not_positional": 19
+ }
+}
