@@ -138,6 +138,7 @@ pin down where the truth is disputed. An engine is a near-objective reference, n
 
 ## License
 
-Code and data under the [GNU GPL-3.0](LICENSE), the license of python-chess and Stockfish, on which
-the reference depends. Positions come from the Lichess puzzle and game databases, released under
-CC0.
+Code under the [GNU GPL-3.0](LICENSE), the license of python-chess and Stockfish, on which the
+reference depends. Everything in `data/` (positions, engine scores and the judges' raw replies) under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Positions come from the Lichess puzzle and
+game databases, released under CC0.
