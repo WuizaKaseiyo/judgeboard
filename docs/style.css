@@ -27,8 +27,7 @@ header { text-align: center; padding: 44px 20px 30px; }
 .sub { font-size: 20px; line-height: 1.45; margin: 12px auto 0; max-width: 620px; text-wrap: balance; }
 .authors { font: 500 15.5px/1.6 var(--sans); margin: 18px 0 0; }
 .authors span { display: inline-block; margin: 0 9px; }
-.affiliation { font: 400 15px/1.6 var(--sans); color: var(--muted, #5a6673); margin: 4px 0 0; }
-.where { font: 13.5px/1.6 var(--sans); color: var(--mut); margin: 0; }
+.affiliation { font: 400 15px/1.6 var(--sans); color: var(--mut); margin: 4px 0 0; }
 .links { margin-top: 18px; font: 14.5px/2 var(--sans); display: flex; flex-wrap: wrap; justify-content: center; column-gap: 26px; }
 .links span { color: var(--mut); }
 

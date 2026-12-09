@@ -5,9 +5,9 @@
 </p>
 
 <p align="center">
-  <!-- TODO: author names, links and affiliation -->
-  <b>Author names</b><br>
-  Affiliation
+  <!-- TODO: personal links for each author, if wanted -->
+  <b>Yuxuan Huang &nbsp;·&nbsp; Ke Xu &nbsp;·&nbsp; Meng Fang</b><br>
+  University of Liverpool
 </p>
 
 <p align="center">

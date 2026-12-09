@@ -52,7 +52,7 @@ is there so that Jekyll does not touch the folder.
 
 ## Before publishing
 
-- [ ] The author block and affiliation in the hero, and the same block in the root `README.md`.
+- [ ] Personal links for the authors in the hero, if wanted.
 - [ ] The three links still written as plain text in the hero: paper, data, live demo. Make each an
       `<a>` once it has a URL.
 - [ ] A citation block in the footer, once the paper is out.
