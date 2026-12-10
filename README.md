@@ -1,7 +1,7 @@
 <h1 align="center">JudgeBoard</h1>
 
 <p align="center">
-  <b>Auditing LLM judges on chess moves against a graded engine reference</b>
+  <b>An interactive system for auditing LLM judges via chess</b>
 </p>
 
 <p align="center">
