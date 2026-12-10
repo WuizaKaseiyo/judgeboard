@@ -18,13 +18,12 @@
 
 <p align="center">
   <a href="https://wuizakaseiyo.github.io/judgeboard/"><b>Project page</b></a> &nbsp;·&nbsp;
-  <a href="https://wuizakaseiyo.github.io/judgeboard/#video"><b>2-minute video</b></a> &nbsp;·&nbsp;
-  Paper&nbsp;(under&nbsp;review) &nbsp;·&nbsp;
-  Dataset&nbsp;(coming&nbsp;soon)
+  <a href="https://wuizakaseiyo.github.io/judgeboard/#video"><b>Video</b></a> &nbsp;·&nbsp;
+  <a href="data/"><b>Data</b></a>
 </p>
 
 <p align="center">
-  <a href="https://wuizakaseiyo.github.io/judgeboard/#demo"><img src="assets/screenshot.png" width="100%" alt="The Position view: a chess board beside a table of candidate moves, each with one coloured dot per judge and a black mark for the engine's verdict, and the judges' written explanations below"></a>
+  <a href="https://wuizakaseiyo.github.io/judgeboard/#position"><img src="assets/screenshot.png" width="100%" alt="The Position view: a chess board beside a table of candidate moves, each with one coloured dot per judge and a black mark for the engine's verdict, and the judges' written explanations below"></a>
 </p>
 
 ## What it does
