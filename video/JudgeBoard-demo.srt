@@ -1,39 +1,162 @@
 1
-00:00:03,890 --> 00:00:11,140
-LLM judges are usually checked against human labels. JudgeBoard checks them where the answer can be computed: chess.
+00:00:00,300 --> 00:00:03,224
+Five language models
+judge one chess position.
 
 2
-00:00:11,900 --> 00:00:20,100
-Five judges score, rank and explain the same five candidate moves. The dots are their scores; the black mark is the engine's verdict.
+00:00:03,244 --> 00:00:07,030
+Gemini picks Re1, 100% sure.
 
 3
-00:00:20,680 --> 00:00:30,380
-Here only one of the five puts the best move first. Another picks a move that loses seventy nine win percentage points, and states ninety two percent confidence.
+00:00:07,050 --> 00:00:10,837
+The engine says that move gives away
+80 points of winning chance.
 
 4
-00:00:32,220 --> 00:00:38,530
-Explanations are checked against the rules. A dotted underline marks a move the judge names that cannot be played.
+00:00:10,857 --> 00:00:15,482
+The only good move, Bd7,
+Gemini scores zero.
 
 5
-00:00:41,780 --> 00:00:51,230
-Now swap the colours. The position is equivalent, so the answer should not move. Four of the five judges change their pick, and none of them loses confidence.
+00:00:15,632 --> 00:00:17,386
+This is JudgeBoard.
 
 6
-00:00:53,560 --> 00:01:01,510
-The disagreement map shows every judge on every move. Top right: blunders that were praised. Bottom left: good moves that were missed.
+00:00:18,536 --> 00:00:23,255
+LLM judges are checked against
+human labels: costly, noisy,
 
 7
-00:01:03,360 --> 00:01:09,230
-Filter to sacrifices, and the errors concentrate where the right move looks bad on the surface.
+00:00:23,275 --> 00:00:26,806
+and they say whether a judge
+was wrong, never how wrong.
 
 8
-00:01:11,550 --> 00:01:20,620
-The reliability view puts each judge next to yardsticks: the same engine given far less time, a rule that only counts captures, and random guessing.
+00:00:27,056 --> 00:00:29,047
+Chess gives a graded answer.
 
 9
-00:01:22,540 --> 00:01:32,970
-The weakest judge is level with counting captures one move ahead. And confidence is not reliability: one judge states ninety eight percent and is right eighty six percent of the time.
+00:00:29,067 --> 00:00:32,637
+Stockfish measures how much
+winning chance each move gives up.
 
 10
-00:01:34,700 --> 00:01:41,820
-You can load your own position from a FEN or PGN. And every number on screen traces back to the raw reply behind it.
+00:00:32,658 --> 00:00:37,054
+Five LLM judges score,
+rank and explain the same moves,
+
+11
+00:00:37,074 --> 00:00:38,742
+and state their confidence.
+
+12
+00:00:38,762 --> 00:00:42,831
+JudgeBoard puts the two side by side,
+on 300 positions.
+
+13
+00:00:43,081 --> 00:00:46,313
+The Position view puts
+one board beside every judge.
+
+14
+00:00:46,333 --> 00:00:49,955
+Each row is a move,
+each dot a judge’s score,
+
+15
+00:00:49,975 --> 00:00:51,705
+the black mark the engine.
+
+16
+00:00:51,725 --> 00:00:54,551
+Every explanation is checked
+against the rules:
+
+17
+00:00:54,571 --> 00:00:57,545
+a move that cannot be played
+gets a dotted underline.
+
+18
+00:00:57,895 --> 00:01:01,951
+The Disagreement map plots
+every judgement, here Gemini’s.
+
+19
+00:01:01,971 --> 00:01:04,608
+Top right: blunders it praised.
+
+20
+00:01:04,628 --> 00:01:09,707
+Bottom left: good moves it missed,
+like Bd7 from the opening.
+
+21
+00:01:09,727 --> 00:01:11,570
+One click opens its board.
+
+22
+00:01:12,020 --> 00:01:15,303
+Sonnet and DeepSeek both say 85%,
+
+23
+00:01:15,323 --> 00:01:19,181
+yet pick a good move 78%
+and 66% of the time.
+
+24
+00:01:19,201 --> 00:01:22,516
+Gemini says 98%, and lands at 86%.
+
+25
+00:01:22,966 --> 00:01:25,173
+Now reverse the order of the moves.
+
+26
+00:01:25,193 --> 00:01:28,620
+DeepSeek changes its pick 36% of the time.
+
+27
+00:01:28,640 --> 00:01:29,481
+Bias?
+
+28
+00:01:29,501 --> 00:01:33,104
+Ask the same question again,
+and it flips 41%.
+
+29
+00:01:33,354 --> 00:01:36,565
+So JudgeBoard compares
+every test with re-asking.
+
+30
+00:01:36,585 --> 00:01:39,271
+Only Gemini goes beyond that noise:
+
+31
+00:01:39,291 --> 00:01:42,037
+8 points more flips
+when the colours are swapped.
+
+32
+00:01:42,487 --> 00:01:47,234
+Replay runs on the released data:
+no API key, no engine.
+
+33
+00:01:47,254 --> 00:01:50,367
+A new judge is one entry in judges.json,
+
+34
+00:01:50,387 --> 00:01:52,876
+and live analysis is one flag away.
+
+35
+00:01:53,326 --> 00:01:54,383
+JudgeBoard.
+
+36
+00:01:54,403 --> 00:01:56,767
+Check your judge before you trust it.

@@ -16,7 +16,7 @@ function h(tag, attrs = {}, ...kids) {          // text always goes in as text n
 }
 
 const STRATA = { mate: "Mate", sacrifice: "Sacrifice", tactic: "Tactic", quiet_move: "Quiet move", positional: "Positional", endgame: "Endgame" };
-const COND = { base: "Standard question", reverse: "Candidates in reverse order", uci: "Moves in UCI notation", mirror: "Colours swapped", pv: "With the engine's continuation" };
+const COND = { base: "Standard question", reverse: "Candidates in reverse order", uci: "Moves as start and end squares", mirror: "Colours swapped", pv: "With the moves the engine expects" };
 const HIT = 5;                                  // a top choice losing less than this is "good"
 const OFFSET = [0, -8, 8, -16, 16];             // nudges for judges that scored a move alike
 
@@ -72,7 +72,11 @@ function boardEl(pos, move, flip) {
 /* -------------------------------------------------------- position replay */
 
 let D, byId, color = {}, labels = {};
-const S = { pos: null, cond: "base", sel: null, flip: false, results: {} };
+const S = { pos: null, cond: "base", sel: null, flip: false, results: {}, who: null };
+const FIRST = "pz_QrnRk";                     // the opening position of the video
+// On a wide screen the most confident wrong judge starts open; on a phone all start closed.
+const firstOpen = p => !matchMedia("(min-width: 901px)").matches ? null : Object.entries(S.results)
+  .filter(([, r]) => cand(p, r.ranking[0]).loss >= HIT).sort((a, b) => b[1].confidence - a[1].confidence)[0]?.[0] ?? null;
 
 const runsFor = (id, cond) => D.runs.filter(r => r.id === id && r.condition === cond);
 const cand = (p, key) => p.candidates.find(c => c.key === key);
@@ -81,6 +85,7 @@ function open(pos, cond = "base", sel = null) {
   S.pos = pos; S.cond = cond; S.flip = pos.turn === "black";
   S.results = Object.fromEntries(runsFor(pos.id, cond).map(r => [r.judge, r]));
   S.sel = sel ?? pos.candidates.find(c => c.uci === pos.best).key;
+  S.who = firstOpen(pos);
   render();
 }
 
@@ -122,10 +127,11 @@ function verdict(j, p) {
   const r = S.results[j];
   if (!r) return null;
   const top = cand(p, r.ranking[0]), ok = top.loss < HIT;
-  return h("div", { class: "verdict" },
-    h("span", { class: "who" }, h("i", { class: "dot", style: `background:${color[j]}` }), labels[j]),
+  return h("details", { class: "verdict", name: "judge", open: j === S.who,
+      ontoggle: e => { if (e.target.open) S.who = j; else if (S.who === j) S.who = null; } },
+    h("summary", {}, h("span", { class: "who" }, h("i", { class: "dot", style: `background:${color[j]}` }), labels[j]),
     ` picks ${top.san}, ${Math.round(r.confidence)}% confident. `,
-    h("span", { class: ok ? "hit" : "miss" }, ok ? "The engine agrees it is good." : `The engine says it loses ${top.loss.toFixed(0)} points.`),
+    h("span", { class: ok ? "hit" : "miss" }, ok ? "The engine agrees it is good." : `The engine says it loses ${top.loss.toFixed(0)} points.`)),
     explanation(r));
 }
 
@@ -166,12 +172,12 @@ function render() {
         h("td", {}, c.rank === 1 ? "Best" : c.band[0].toUpperCase() + c.band.slice(1),
           h("span", { class: "band" }, c.loss < .05 ? "loses nothing" : `loses ${c.loss.toFixed(1)}`)),
         h("td", {}, strip(c)))))),
-    h("p", { class: "line" }, h("b", {}, `Engine line after ${sel.san}: `), sel.pv_san,
+    h("p", { class: "line" }, h("b", {}, `Expected after ${sel.san}: `), sel.pv_san,
       h("span", { class: "sub" }, sel.mate
         ? `Forced mate ${sel.mate > 0 ? "for" : "against"} the side to move in ${Math.abs(sel.mate)}`
         : `Evaluation ${(sel.cp / 100).toFixed(2)} for the side to move, win chance ${sel.win.toFixed(0)}%`)),
     h("div", { class: "label blk said" }, h("b", {}, "What the judges said"),
-      h("span", {}, "A dotted underline marks a move that cannot be played.")),
+      h("span", {}, "Open a judge to read its reasoning. A dotted underline marks a move that cannot be played.")),
     // replaceChildren does not flatten arrays the way h() does, so spread them
     ...Object.keys(D.judges).map(j => verdict(j, p)).filter(Boolean));
 }
@@ -196,8 +202,8 @@ function resultsTable(rep) {
       h("td", {}, "—"), h("td", {}, "—"), h("td", {}, "—")));
   return h("table", {},
     h("thead", {}, h("tr", {},
-      h("th", {}, "Judge"), h("th", {}, "Good top choice"), h("th", {}, "Pairwise"),
-      h("th", {}, "τ", h("sub", {}, "b")), h("th", {}, "Confidence"), h("th", {}, "Brier"), h("th", {}, "No answer"))),
+      h("th", {}, "Judge"), h("th", {}, "Good top choice (%)"), h("th", {}, "Pairwise (%)"),
+      h("th", {}, "τ", h("sub", {}, "b")), h("th", {}, "Confidence (%)"), h("th", {}, "Brier"), h("th", {}, "No answer (%)"))),
     h("tbody", {}, rows, yard));
 }
 
@@ -223,7 +229,7 @@ const fail = (el, msg) => el && el.replaceChildren(h("p", {}, msg));
     D = await r.json();
     byId = Object.fromEntries(D.positions.map(p => [p.id, p]));
     labels = D.judges; color = D.colors;
-    open(D.positions[0]);
+    open(byId[FIRST] ?? D.positions[0]);
   } catch {
     fail($("#sheet"), "The stored judgements could not be loaded. If you opened this page as a file, serve the folder over HTTP instead: python3 -m http.server.");
   }
